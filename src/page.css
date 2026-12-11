@@ -6,17 +6,35 @@
 @media (min-width: 640px) { #skills .ic-cell { grid-template-columns: auto minmax(0, 1fr); align-items: center; } }
 @media (max-width: 639px) { #skills .skills-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } #skills .ic-cell { padding: var(--s-4); } }
 
-/* Home, projects: one picture ratio for the row; stacked on a tablet and a phone the three tiles take two screens */
-#projects .tile { --tile-ratio: 3 / 2; }
-@media (max-width: 1279px) { #projects .tile { --tile-ratio: 16 / 10; } }
-/* a tablet: each tile a row, its picture left and its words right, so the three fit one screen */
-@media (min-width: 640px) and (max-width: 1023px) {
-  #projects .grid > .tile { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; --tile-ratio: 16 / 9; }
-  #projects .tile > .tile__media { grid-column: 1; grid-row: 1 / span 2; }
-  #projects .tile > :not(.tile__media) { grid-column: 2; }
+/* Home, hero: the h1, lead and buttons on the left half, the about statement in the right half, so the
+   first screen carries the story instead of an empty right side and a near-empty second screen */
+.hero__cols { display: grid; gap: var(--s-7); }
+/* the availability pill over the h1: the kit's pulsing live dot on an accent-tinted pill */
+.hero .hero__status { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 var(--s-5); padding: 8px 16px;
+  border-radius: 999px; font-size: var(--t-small); font-weight: 500; line-height: 1.2; color: var(--accent);
+  background: color-mix(in oklab, var(--accent) 9%, var(--bg)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--accent) 28%, transparent); }
+.hero__about { display: grid; gap: var(--s-3); align-content: start; }
+.hero__statement { font: var(--display-weight) clamp(22px, 1.1vw + 14px, 30px) / 1.35 var(--font-display); letter-spacing: var(--display-tracking); color: var(--ink); max-width: 30ch; }
+.hero__statement strong { font-weight: inherit; color: var(--accent); }
+@media (min-width: 1024px) {
+  .hero__cols { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+  .hero__main { grid-column: 1 / span 6; }
+  /* top-aligned with the h1, on the same column line as the education photo's split */
+  .hero__about { grid-column: 7 / -1; }
 }
+@media (max-width: 639px) { .hero__cols { gap: var(--s-6); } .hero__statement { font-size: 21px; } }
+
+/* Home, projects: full rows on a desktop, two-up on a tablet (the kit's tile rule), one column on a phone */
+#projects .tile { --tile-ratio: 3 / 2; }
+/* the two large tiles over a row of three: a wider picture keeps the pair from towering over the row */
+@media (min-width: 1024px) { #projects .tile.span-6 { --tile-ratio: 16 / 9; } }
+#projects .tile > p { font-size: var(--t-small); }
+@media (min-width: 640px) and (max-width: 1279px) { #projects .tile { --tile-ratio: 16 / 9; } }
 #projects { --hm: 2; }
-@media (max-width: 639px) { #projects .grid > .tile { grid-column: 1 / -1; --tile-ratio: 16 / 10; } }
+@media (max-width: 639px) { #projects .grid > .tile { grid-column: 1 / -1; --tile-ratio: 2 / 1; } }
+
+/* Home, projects, skills and education: as tall as what they hold, not a forced full screen with half of it empty */
+main > section.section.section--fit { height: auto; min-height: 0; }
 
 #skills { --hm: 2; }
 
@@ -47,6 +65,9 @@ main > #experience.is-live > .mo-pc__grid { align-content: start; align-items: s
 .detail__section > h2 { font: var(--display-weight) var(--t-h3) / 1.2 var(--font-display); letter-spacing: var(--display-tracking); }
 .detail__head h1 { font: var(--display-weight) var(--t-h2) / 1.1 var(--font-display); letter-spacing: var(--display-tracking); margin: var(--s-3) 0 0; }
 .detail__meta { margin-top: var(--s-4); color: var(--muted); }
+.detail__action { margin-top: var(--s-5); }
+/* a deployed project: the kit's pulsing "live" dot beside the tile title */
+.tile__head .tile__live { flex: none; white-space: nowrap; }
 .detail__tags { display: flex; flex-wrap: wrap; gap: var(--s-2); list-style: none; padding: 0; margin: var(--s-5) 0 0; }
 .detail__tags li { font-size: var(--t-small); padding: var(--s-1) var(--s-3); border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
 .detail__photo { margin: var(--s-8) 0 0; aspect-ratio: 21 / 9; }

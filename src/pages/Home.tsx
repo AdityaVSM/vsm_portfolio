@@ -6,7 +6,8 @@ import { PROFILE, type Photo } from '../data/profile';
   type: service (site-kind other)
   deal: hero statement (re-dealt: no photograph of Aditya yet), nav nav-centre, close close-type,
         footer footer-columns, rhythm dark-band (projects), buttons arrow, mark stack, grounds none
-  moments: word-highlight (#about), pinned-chapters (#experience)
+  moments: pinned-chapters (#experience). The about statement sits in the hero's right column
+           (was its own near-empty #about screen with word-highlight).
 */
 
 const Img = ({ photo, className }: { photo: Photo; className?: string }) => (
@@ -27,7 +28,9 @@ const Hero = () => (
   <section className="hero hero--statement" data-enter aria-labelledby="hero-h">
     <div className="wrap">
       <div className="hero-text hero__in">
-        <div>
+        <div className="hero__cols">
+          <div className="hero__main">
+          <p className="ly-live hero__status">{PROFILE.badge}</p>
           <h1 id="hero-h">{PROFILE.headline}</h1>
           <p className="hero__lead">{PROFILE.lead}</p>
           <div className="btn-row">
@@ -39,6 +42,13 @@ const Hero = () => (
               Download resume
             </a>
           </div>
+          </div>
+          <div className="hero__about" id="about">
+            <p className="t-label">About me</p>
+            <p className="hero__statement">
+              {PROFILE.statement.before} <strong>{PROFILE.statement.strong}</strong> {PROFILE.statement.after}
+            </p>
+          </div>
         </div>
         <dl className="hero__facts">
           {PROFILE.facts.map((f) => (
@@ -49,17 +59,6 @@ const Hero = () => (
           ))}
         </dl>
       </div>
-    </div>
-  </section>
-);
-
-const Statement = () => (
-  <section className="section statement" id="about" data-moment="word-highlight" aria-label="About me">
-    <div className="wrap">
-      <p className="t-label">About me</p>
-      <p className="mo-wh__text">
-        {PROFILE.statement.before} <strong>{PROFILE.statement.strong}</strong> {PROFILE.statement.after}
-      </p>
     </div>
   </section>
 );
@@ -96,20 +95,26 @@ const Experience = () => (
   </section>
 );
 
+// full rows on a desktop: four across for four; for five, the two newest large above a row of three;
+// three across otherwise (the kit sends an odd last tile across the row)
+const projectSpan = (i: number, n = PROFILE.projects.length) =>
+  n === 4 ? 'span-3' : n === 5 && i < 2 ? 'span-6' : 'span-4';
+
 const Projects = () => (
-  <section className="section ground-inverse" id="projects" aria-labelledby="projects-h">
+  <section className="section ground-inverse section--fit" id="projects" aria-labelledby="projects-h">
     <div className="wrap">
       <div className="section-head">
         <h2 id="projects-h">Software projects from HPE, college and home</h2>
       </div>
       <div className="grid">
-        {PROFILE.projects.map((p) => (
-          <a className="tile span-4" href={`/projects/${p.slug}`} key={p.slug}>
+        {PROFILE.projects.map((p, i) => (
+          <a className={`tile ${projectSpan(i)}`} href={`/projects/${p.slug}`} key={p.slug}>
             <div className="tile__media">
               <Img photo={p.photo} />
             </div>
             <div className="tile__head">
               <h3>{p.title}</h3>
+              {p.live && <span className="ly-live tile__live">Live</span>}
             </div>
             <p>{p.summary}</p>
           </a>
@@ -120,7 +125,7 @@ const Projects = () => (
 );
 
 const Skills = () => (
-  <section className="section" id="skills" aria-labelledby="skills-h">
+  <section className="section section--fit" id="skills" aria-labelledby="skills-h">
     <div className="wrap">
       <div className="section-head">
         <h2 id="skills-h">{PROFILE.tools.length} languages, frameworks and tools</h2>
@@ -156,7 +161,7 @@ const Skills = () => (
 );
 
 const Education = () => (
-  <section className="section" id="education" aria-labelledby="education-h">
+  <section className="section section--fit" id="education" aria-labelledby="education-h">
     <div className="wrap grid grid--top">
       <div className="span-5">
         <div className="section-head">
@@ -189,7 +194,6 @@ const Education = () => (
 export const Home = () => (
   <main id="top">
     <Hero />
-    <Statement />
     <Experience />
     <Projects />
     <Skills />

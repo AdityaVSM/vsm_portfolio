@@ -12,6 +12,7 @@ interface DetailLayoutProps {
   eyebrow: string;
   title: string;
   meta?: ReactNode;
+  action?: ReactNode;
   tags?: string[];
   photo?: Photo;
   body: string;
@@ -21,7 +22,7 @@ interface DetailLayoutProps {
 
 // A long-form page (an experience or a project): the article runs as tall as it needs,
 // so it is an <article>, not a one-screen section.
-export const DetailLayout = ({ back, eyebrow, title, meta, tags, photo, body, prev, next }: DetailLayoutProps) => (
+export const DetailLayout = ({ back, eyebrow, title, meta, action, tags, photo, body, prev, next }: DetailLayoutProps) => (
   <main id="main" className="detail">
     <title>{`${title}: ${eyebrow} · ${PROFILE.name}`}</title>
     <article className="wrap">
@@ -33,6 +34,7 @@ export const DetailLayout = ({ back, eyebrow, title, meta, tags, photo, body, pr
         <p className="t-label">{eyebrow}</p>
         <h1>{title}</h1>
         {meta && <p className="detail__meta">{meta}</p>}
+        {action && <div className="detail__action">{action}</div>}
         {tags && tags.length > 0 && (
           <ul className="detail__tags" aria-label="Technologies">
             {tags.map((t) => (

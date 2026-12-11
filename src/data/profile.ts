@@ -4,6 +4,7 @@
 export interface Link {
   label: string;
   href: string;
+  download?: string; // set to a file name to download the file instead of opening it
 }
 
 // A photograph shown on the page. `source` is "client" for your own photos,
@@ -45,13 +46,7 @@ export interface Project {
   highlights: string[];
   tech: string[];
   links?: Link[];
-}
-
-export interface Post {
-  slug: string; // src/content/writing/<slug>.md
-  title: string;
-  date: string; // YYYY-MM-DD
-  summary: string;
+  live?: Link; // a deployed app: a "Live" marker on the home tile and a button on the project page
 }
 
 export interface Tool {
@@ -86,12 +81,12 @@ export interface Profile {
   lead: string;
   location: string;
   status: string;
+  badge: string; // the pill above the hero's h1
   statement: { before: string; strong: string; after: string };
   links: { email: string; github: string; linkedin: string; resume: string };
   facts: Fact[];
   experience: Experience[];
   projects: Project[];
-  writing: Post[];
   tools: Tool[];
   alsoSkills: string;
   skills: Record<string, string[]>;
@@ -112,9 +107,10 @@ export const PROFILE: Profile = {
   name: 'Aditya VSM',
   fullName: 'Aditya Vupparige Savitha Mowneshappa',
   headline: 'Aditya VSM, software engineer',
-  lead: 'Three years building web apps and backend services at Hewlett Packard Enterprise. Now a Master’s student in computer science at Texas A&M, open to Summer 2027 internships.',
+  lead: 'Three years building web apps and backend services at Hewlett Packard Enterprise. Now a Master’s student in computer science at Texas A&M.',
   location: 'College Station, Texas',
   status: 'Open to Summer 2027 software engineering internships in the United States.',
+  badge: 'Open to Summer 2027 internships',
   statement: {
     before: 'For three years I built and shipped the configuration platform that thousands of HPE pre-sales engineers use to price cloud setups. Before that, two research internships taught me to make',
     strong: 'machine learning models',
@@ -140,7 +136,7 @@ export const PROFILE: Profile = {
       shortCompany: 'HPE',
       years: '2023 to 2026',
       summary: 'Built workflows for HPE’s GreenLake configuration platform in React and Spring Boot, secured its APIs and cut deployment downtime from 40 to about 15 minutes.',
-      photo: photo('hpe.jpg', 960, 636, 'Rows of server racks lit blue in a data centre', 'data centre'),
+      photo: photo('hpe.jpg', 1600, 1000, 'The Hewlett Packard Enterprise logo on a dark green gradient', 'HPE logo', 'client'),
       location: 'Bangalore, India',
       period: 'Aug 2023 – Aug 2026',
       highlights: [
@@ -176,7 +172,7 @@ export const PROFILE: Profile = {
       shortCompany: 'Samsung Research',
       years: '2021',
       summary: 'Fine-tuned a Transformer that translates Indian-language text on a phone screen into English, small enough to run on the device. BLEU score about 60.',
-      photo: photo('samsung.jpg', 1280, 960, 'A printed notice in Bangalore repeating one line in Kannada, Hindi, Telugu, Tamil and English', 'multilingual notice'),
+      photo: photo('samsung.jpg', 1600, 1000, 'The Samsung wordmark in white on black', 'Samsung logo', 'client'),
       location: 'Bangalore, India',
       period: 'Jun 2021 – Nov 2021',
       highlights: [
@@ -188,11 +184,56 @@ export const PROFILE: Profile = {
   ],
   projects: [
     {
+      slug: 'roommate-os',
+      title: 'Roommate OS – Shared Household Manager',
+      context: 'CSCE 606 · Texas A&M',
+      summary: 'A Rails app for roommates: chores, split expenses, a shared calendar, inventory, house rules and bookings in one place. Built by a Scrum team and live on Heroku.',
+      photo: photo('roommate-os.jpg', 1500, 1000, 'Roommate OS and its nine household modules, from chores and expenses to reservations and activity history, above its test counts', 'app modules', 'client'),
+      highlights: [
+        'Full-stack **Ruby on Rails 8** and **PostgreSQL** app that brings chores, expense splitting, calendars, inventory, shopping lists, house rules, resource reservations and notifications into one household workspace.',
+        'Household-scoped access control with admin and member roles, and database constraints such as PostgreSQL exclusion constraints that stop two roommates booking the same resource at once.',
+        'Built over four Scrum sprints with **667 RSpec tests and 215 Cucumber scenarios** in GitHub Actions, reaching **97.5% line coverage** and zero RuboCop offenses.',
+      ],
+      tech: ['Ruby on Rails', 'PostgreSQL', 'Stimulus', 'RSpec', 'Cucumber', 'GitHub Actions', 'Heroku', 'Scrum'],
+      live: { label: 'Open Roommate OS', href: 'https://roommate-os-f05137c13f1c.herokuapp.com/' },
+      links: [{ label: 'See the code on GitHub', href: 'https://github.com/tamu-edu-students/team-water-final-project-Fall-2026-CSCE-606' }],
+    },
+    {
+      slug: 'log-anomaly-detection',
+      title: 'When Does Event Order Help? Log Anomaly Detection on HDFS',
+      context: 'CSCE 625 · Texas A&M',
+      summary: 'A Texas A&M AI course project: a from-scratch pipeline over 11M HDFS log lines and 20+ detectors, testing when event order and timing beat plain event counts.',
+      photo: photo('log-anomaly.jpg', 1500, 1000, 'Terminal output of the hdfs_logs.detect demo: HDFS blocks marked ANOMALY or normal, each anomaly with its root-cause transition such as E5 → <E>', 'detector output', 'client'),
+      highlights: [
+        'Parsed all **11.18M raw HDFS log lines** with 29 hand-written templates (100% coverage) into **575,061 block sessions**, then built count, 606 transition and 36 timing features.',
+        'Benchmarked **20+ detectors** under one protocol, from keyword grep, Isolation Forest and PCA to DeepLog-style LSTMs, a LogBERT-style Transformer and Random Forests, on random and chronological splits.',
+        'A Random Forest on event counts reaches **F1 0.998** versus **0.15 for keyword search**; order-destroying controls show event order only pays off with few or no labels, and a label-free Markov chain catches **100% of injected protocol-order faults** that count models miss.',
+      ],
+      tech: ['Python', 'PyTorch', 'scikit-learn', 'pandas', 'Random Forest', 'LSTM', 'Transformers', 'Anomaly Detection'],
+      links: [
+        { label: 'Download the full paper (PDF)', href: '/papers/hdfs-log-anomaly-detection.pdf', download: 'Aditya-VSM-HDFS-Log-Anomaly-Detection.pdf' },
+      ],
+    },
+    {
+      slug: 'study-trackers',
+      title: 'LeetCode 75 & System Design Study Trackers',
+      context: 'Personal project',
+      summary: 'Spaced-repetition trackers for LeetCode 75 and system design prep that schedule each problem’s next review. The LeetCode 75 tracker is live for anyone to use.',
+      photo: photo('study-trackers.jpg', 1280, 853, 'A stack of books seen side-on, page edges in soft focus', 'stacked books', 'library-057'),
+      highlights: [
+        'Full-stack spaced-repetition trackers for data structures & algorithms and system design prep, with configurable review schedules.',
+        'The **LeetCode 75 tracker is live** at leetcode75-tracker.vercel.app, deployed on Vercel with Neon serverless PostgreSQL.',
+      ],
+      tech: ['React', 'TypeScript', 'PostgreSQL', 'Vercel', 'Neon'],
+      live: { label: 'Try the LeetCode 75 tracker', href: 'https://leetcode75-tracker.vercel.app/' },
+      links: [{ label: 'See the code on GitHub', href: 'https://github.com/AdityaVSM' }],
+    },
+    {
       slug: 'sustainable-cloud-recommendations',
       title: 'Intelligent Recommendation of Sustainable Cloud Modules',
       context: 'HPE TechCon 2025',
       summary: 'Presented at HPE TechCon 2025: a RAG recommender that picks the lowest-carbon servers for a customer’s compute needs, shown at HPE headquarters in Houston.',
-      photo: photo('techcon.jpg', 960, 480, 'The downtown Houston skyline above the trees of Buffalo Bayou', 'Houston skyline'),
+      photo: photo('techcon.jpg', 700, 366, 'A tree growing from a city of glowing circuit-board blocks', 'green computing', 'client'),
       highlights: [
         'RAG- and LLM-based recommendation framework that analyzes historical customer data and the latest cloud configurations to recommend sustainable, cost-efficient cloud setups.',
         'Selected among the **top papers from India for HPE TechCon**, HPE’s global innovation conference, and presented at HPE Headquarters in Houston, USA.',
@@ -201,25 +242,11 @@ export const PROFILE: Profile = {
       links: [{ label: 'Read my TechCon post on LinkedIn', href: 'https://www.linkedin.com/feed/update/urn:li:activity:7304730869032701954/' }],
     },
     {
-      slug: 'study-trackers',
-      title: 'LeetCode 75 & System Design Study Trackers',
-      context: 'Personal project',
-      summary: 'A personal project: spaced-repetition trackers for LeetCode 75 and system design prep that schedule each problem’s next review. I use them every day.',
-      photo: photo('study-trackers.jpg', 1280, 853, 'A stack of books seen side-on, page edges in soft focus', 'stacked books', 'library-057'),
-      highlights: [
-        'Full-stack spaced-repetition trackers for data structures & algorithms and system design prep, with configurable review schedules.',
-        'Deployed on Vercel with Neon serverless PostgreSQL.',
-      ],
-      tech: ['React', 'TypeScript', 'PostgreSQL', 'Vercel', 'Neon'],
-      // TODO: replace with the public repo / live URL once published
-      links: [{ label: 'See the code on GitHub', href: 'https://github.com/AdityaVSM' }],
-    },
-    {
       slug: 'chatur',
       title: 'Chatur – Virtual Query Assistant',
       context: 'Final-year project',
       summary: 'My final-year project: a chatbot that answers students’ questions about professors, class schedules, office hours and fees from a college website’s own data.',
-      photo: photo('chatur.jpg', 1280, 960, 'The postgraduate block of BMS College of Engineering behind a lawn', 'college campus'),
+      photo: photo('chatur.jpg', 1000, 1000, 'A friendly white robot waving', 'chatbot robot', 'client'),
       highlights: [
         'Chatbot that helps students find information scattered across college websites: professors and their research, class schedules, office hours and fees.',
         'Custom intent recognition model with spaCy for named entity recognition, plus an active learning feedback loop; works on any website by swapping the data behind it.',
@@ -228,8 +255,6 @@ export const PROFILE: Profile = {
       links: [{ label: 'See the code on GitHub', href: 'https://github.com/AdityaVSM/Chatur' }],
     },
   ],
-  // Add a post: create src/content/writing/<slug>.md and list it here.
-  writing: [],
   tools: [
     { name: 'Java', kind: 'Language', icon: 'java.svg', width: 30, height: 40, shape: 'tall' },
     { name: 'Python', kind: 'Language', icon: 'python.svg', width: 40, height: 40 },
@@ -286,7 +311,7 @@ export const PROFILE: Profile = {
       location: 'Bangalore, India',
       period: '2019 to 2023',
       detail: 'GPA 3.8 / 4.0',
-      photo: photo('chatur.jpg', 1280, 960, 'The postgraduate block of BMS College of Engineering behind a lawn', 'college campus'),
+      photo: photo('bmsce.jpg', 1600, 1000, 'The BMS College of Engineering crest: a gear around a bridge and a lightning bolt', 'BMSCE crest', 'client'),
     },
   ],
   educationPhoto: photo('texas-am.jpg', 960, 756, 'The domed Academic Building at Texas A&M University framed by trees', 'Texas A&M campus'),

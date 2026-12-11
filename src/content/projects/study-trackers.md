@@ -1,4 +1,6 @@
 > Full-stack spaced-repetition trackers for coding interview and system design prep. I built them to fix a problem I kept running into, and I use them every day.
+>
+> **The LeetCode 75 tracker is live:** [leetcode75-tracker.vercel.app](https://leetcode75-tracker.vercel.app/)
 
 ## The problem: solving a problem once isn't enough
 
@@ -27,13 +29,13 @@ Once the coding tracker was working, I realized system design prep has the same 
 ## Tech choices
 
 - **React + TypeScript** for the frontend.
-- **PostgreSQL** for storage. The data is simple and naturally relational (problems or topics, attempts, ratings, review dates), which is exactly what Postgres handles well. It will also scale comfortably once I open the trackers up publicly.
+- **PostgreSQL** for storage. The data is simple and naturally relational (problems or topics, attempts, ratings, review dates), which is exactly what Postgres handles well. It also scales comfortably now that the tracker is open to the public.
 - **Neon** for serverless Postgres and **Vercel** for hosting, which keeps deployment simple and costs low for a personal project.
 
-Today the coding tracker and the system design tracker are **two separate applications**. I'm currently merging them into a single app and deploying it.
+The **LeetCode 75 tracker is deployed and public**. The system design tracker is still a separate application, and I'm working on bringing it into the same app.
 
 <!-- TODO(Aditya): optional: login / multi-user, and anything tricky you hit (scheduling logic, time zones, serverless cold starts). -->
 
 ## Outcome
 
-I use both trackers daily for my own interview prep. I'm planning to make them public so others can use them too.
+I use both trackers daily for my own interview prep, and the LeetCode 75 tracker is now public so anyone can use it: [try it here](https://leetcode75-tracker.vercel.app/).

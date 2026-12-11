@@ -22,11 +22,22 @@ export const ProjectDetail = () => {
       meta={project.links?.map((l, i) => (
         <span key={l.href}>
           {i > 0 && ' · '}
-          <a className="link" href={l.href} target="_blank" rel="noreferrer">
+          <a
+            className="link"
+            href={l.href}
+            {...(l.download ? { download: l.download } : { target: '_blank', rel: 'noreferrer' })}
+          >
             {l.label}
           </a>
         </span>
       ))}
+      action={
+        project.live && (
+          <a className="btn btn--primary" href={project.live.href} target="_blank" rel="noreferrer">
+            {project.live.label}
+          </a>
+        )
+      }
       tags={project.tech}
       photo={project.photo}
       body={body}

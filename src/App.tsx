@@ -4,7 +4,6 @@ import { Footer } from './components/Footer';
 import { Home } from './pages/Home';
 import { ExperienceDetail } from './pages/ExperienceDetail';
 import { ProjectDetail } from './pages/ProjectDetail';
-import { PostDetail } from './pages/PostDetail';
 import { EducationDetail } from './pages/EducationDetail';
 import { NotFound } from './pages/NotFound';
 
@@ -21,7 +20,6 @@ export default function App() {
         <Route path="/index.html" element={<Home />} />
         <Route path="/experience/:slug" element={<ExperienceDetail />} />
         <Route path="/projects/:slug" element={<ProjectDetail />} />
-        <Route path="/writing/:slug" element={<PostDetail />} />
         <Route path="/education/:slug" element={<EducationDetail />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
