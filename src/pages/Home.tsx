@@ -104,7 +104,7 @@ const Projects = () => (
   <section className="section ground-inverse section--fit" id="projects" aria-labelledby="projects-h">
     <div className="wrap">
       <div className="section-head">
-        <h2 id="projects-h">Software projects from HPE, college and home</h2>
+        <h2 id="projects-h">What I Built</h2>
       </div>
       <div className="grid">
         {PROFILE.projects.map((p, i) => (
