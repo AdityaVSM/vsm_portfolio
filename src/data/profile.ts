@@ -70,8 +70,9 @@ export interface Education {
 }
 
 export interface Course {
-  code: string;
   name: string;
+  code?: string; // shown on the right of the row
+  year?: string; // shown there instead when a course has no code (BMSCE's transcript lists none)
 }
 
 export interface Profile {
@@ -88,8 +89,6 @@ export interface Profile {
   experience: Experience[];
   projects: Project[];
   tools: Tool[];
-  alsoSkills: string;
-  skills: Record<string, string[]>;
   education: Education[];
   educationPhoto: Photo;
 }
@@ -219,7 +218,7 @@ export const PROFILE: Profile = {
       title: 'LeetCode 75 & System Design Study Trackers',
       context: 'Personal project',
       summary: 'Spaced-repetition trackers for LeetCode 75 and system design prep that schedule each problem’s next review. The LeetCode 75 tracker is live for anyone to use.',
-      photo: photo('study-trackers.jpg', 1280, 853, 'A stack of books seen side-on, page edges in soft focus', 'stacked books', 'library-057'),
+      photo: photo('study-trackers.jpg', 1500, 1000, 'A LeetCode 75 review list: four problems due today, each with its attempt, how it went and when it comes back', 'review schedule', 'client'),
       highlights: [
         'Full-stack spaced-repetition trackers for data structures & algorithms and system design prep, with configurable review schedules.',
         'The **LeetCode 75 tracker is live** at leetcode75-tracker.vercel.app, deployed on Vercel with Neon serverless PostgreSQL.',
@@ -233,7 +232,7 @@ export const PROFILE: Profile = {
       title: 'Intelligent Recommendation of Sustainable Cloud Modules',
       context: 'HPE TechCon 2025',
       summary: 'Presented at HPE TechCon 2025: a RAG recommender that picks the lowest-carbon servers for a customer’s compute needs, shown at HPE headquarters in Houston.',
-      photo: photo('techcon.jpg', 700, 366, 'A tree growing from a city of glowing circuit-board blocks', 'green computing', 'client'),
+      photo: photo('techcon.jpg', 1500, 1000, 'Four server options that all meet the same compute need, ranked by estimated CO₂, with the lowest one picked', 'carbon ranking', 'client'),
       highlights: [
         'RAG- and LLM-based recommendation framework that analyzes historical customer data and the latest cloud configurations to recommend sustainable, cost-efficient cloud setups.',
         'Selected among the **top papers from India for HPE TechCon**, HPE’s global innovation conference, and presented at HPE Headquarters in Houston, USA.',
@@ -246,13 +245,16 @@ export const PROFILE: Profile = {
       title: 'Chatur – Virtual Query Assistant',
       context: 'Final-year project',
       summary: 'My final-year project: a chatbot that answers students’ questions about professors, class schedules, office hours and fees from a college website’s own data.',
-      photo: photo('chatur.jpg', 1000, 1000, 'A friendly white robot waving', 'chatbot robot', 'client'),
+      photo: photo('chatur.jpg', 1500, 1000, 'A Chatur chat: a student asks which professors work on machine learning, the bot shows the detected intent and entity, then answers', 'chat with intent and entity', 'client'),
       highlights: [
         'Chatbot that helps students find information scattered across college websites: professors and their research, class schedules, office hours and fees.',
         'Custom intent recognition model with spaCy for named entity recognition, plus an active learning feedback loop; works on any website by swapping the data behind it.',
       ],
       tech: ['Python', 'NLP', 'spaCy', 'NER', 'Intent Recognition'],
-      links: [{ label: 'See the code on GitHub', href: 'https://github.com/AdityaVSM/Chatur' }],
+      links: [
+        { label: 'Download the project report (PDF)', href: '/papers/chatur-customizable-chatbot.pdf', download: 'Chatur-Customizable-Chatbot-Report.pdf' },
+        { label: 'See the code on GitHub', href: 'https://github.com/AdityaVSM/Chatur' },
+      ],
     },
   ],
   tools: [
@@ -276,19 +278,15 @@ export const PROFILE: Profile = {
     { name: 'GitHub Actions', kind: 'CI/CD', icon: 'github-actions.svg', width: 40, height: 40 },
     { name: 'Docker', kind: 'Containers', icon: 'docker-icon.svg', width: 40, height: 29, shape: 'land' },
     { name: 'Kubernetes', kind: 'Containers', icon: 'kubernetes.svg', width: 40, height: 39 },
+    { name: 'JUnit', kind: 'Testing', icon: 'junit5.svg', width: 26, height: 40, shape: 'tall' },
     { name: 'Git', kind: 'Version control', icon: 'git-icon.svg', width: 40, height: 40 },
     { name: 'Linux', kind: 'OS', icon: 'linux-tux.svg', width: 34, height: 40 },
     { name: 'TensorFlow', kind: 'ML', icon: 'tensorflow.svg', width: 37, height: 40 },
+    { name: 'Keras', kind: 'ML', icon: 'keras.svg', width: 40, height: 40 },
     { name: 'OpenCV', kind: 'Vision', icon: 'opencv.svg', width: 32, height: 40 },
+    { name: 'Claude Code', kind: 'AI coding', icon: 'claude-code.svg', width: 40, height: 25, shape: 'land' },
+    { name: 'Microsoft Copilot', kind: 'AI coding', icon: 'microsoft-copilot.svg', width: 40, height: 35 },
   ],
-  alsoSkills: 'Also NLP, Transformers, RAG and LLMs, Keras, JUnit, REST API design and API authentication.',
-  skills: {
-    Languages: ['Java', 'Python', 'JavaScript', 'TypeScript', 'C++', 'SQL'],
-    'Backend & Frontend': ['Spring Boot', 'Hibernate ORM', 'REST APIs', 'API Authentication', 'React', 'HTML', 'CSS'],
-    'Databases & DevOps': ['MariaDB', 'MySQL', 'PostgreSQL', 'Redis', 'MongoDB', 'Firebase', 'Jenkins', 'GitHub Actions', 'CI/CD'],
-    'ML / AI': ['NLP', 'Computer Vision', 'Transformers', 'RAG', 'LLMs', 'TensorFlow', 'Keras'],
-    Tools: ['Git', 'Android development (Java)', 'JUnit', 'Linux', 'Docker', 'Kubernetes', 'Microsoft Copilot', 'AI-assisted coding'],
-  },
   education: [
     {
       slug: 'texas-am',
@@ -312,6 +310,40 @@ export const PROFILE: Profile = {
       period: '2019 to 2023',
       detail: 'GPA 3.8 / 4.0',
       photo: photo('bmsce.jpg', 1600, 1000, 'The BMS College of Engineering crest: a gear around a bridge and a lightning bolt', 'BMSCE crest', 'client'),
+      // computer science and maths courses from the consolidated grade card, in the order taken
+      courses: [
+        { name: '‘C’ Programming', year: '2019–20' },
+        { name: 'Statistics and Discrete Mathematics', year: '2020–21' },
+        { name: 'Data Structures with C', year: '2020–21' },
+        { name: 'Object Oriented Programming using C++', year: '2020–21' },
+        { name: 'Operating Systems', year: '2020–21' },
+        { name: 'Digital Logic Design', year: '2020–21' },
+        { name: 'Computer Organization and Architecture', year: '2020–21' },
+        { name: 'Web Application Development', year: '2020–21' },
+        { name: 'Linear Algebra', year: '2020–21' },
+        { name: 'Database Management Systems', year: '2020–21' },
+        { name: 'Analysis and Design of Algorithms', year: '2020–21' },
+        { name: 'Java Programming', year: '2020–21' },
+        { name: 'Theoretical Foundations of Computation', year: '2020–21' },
+        { name: 'Unix System Programming', year: '2020–21' },
+        { name: 'Machine Learning', year: '2021–22' },
+        { name: 'Cloud Computing', year: '2021–22' },
+        { name: 'Computer Networks 1 and 2', year: '2021–22' },
+        { name: 'Software Engineering and Object Oriented Modeling Design', year: '2021–22' },
+        { name: 'Mobile Application Development', year: '2021–22' },
+        { name: 'Data Mining', year: '2021–22' },
+        { name: 'Artificial Intelligence', year: '2021–22' },
+        { name: 'Cryptography and Network Security', year: '2021–22' },
+        { name: 'Software Testing', year: '2021–22' },
+        { name: 'Software Project Management and Finance', year: '2021–22' },
+        { name: 'Big Data Analytics', year: '2021–22' },
+        { name: 'Deep Learning', year: '2021–22' },
+        { name: 'Operations Research', year: '2021–22' },
+        { name: 'DevOps', year: '2022–23' },
+        { name: 'Information Security and Forensics', year: '2022–23' },
+        { name: 'Green Computing', year: '2022–23' },
+        { name: 'Capstone Project (Chatur)', year: '2022–23' },
+      ],
     },
   ],
   educationPhoto: photo('texas-am.jpg', 960, 756, 'The domed Academic Building at Texas A&M University framed by trees', 'Texas A&M campus'),

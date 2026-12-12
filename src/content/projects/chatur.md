@@ -1,4 +1,6 @@
 > A chatbot for college websites that answers students' questions directly, so they don't have to dig through dozens of pages. It's built to work on any website by swapping out the data behind it. This was my undergraduate final-year project.
+>
+> [Download the full project report (PDF)](/papers/chatur-customizable-chatbot.pdf)
 
 ## The problem
 

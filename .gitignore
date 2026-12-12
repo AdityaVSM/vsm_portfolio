@@ -27,3 +27,5 @@ dist-ssr
 .taste-skill/
 .claude/
 skills-lock.json
+# source copy of the Chatur report: it contains a database password (the published copy in public/papers is redacted)
+chatur_report.pdf

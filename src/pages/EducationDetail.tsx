@@ -50,9 +50,9 @@ export const EducationDetail = () => {
             <h2 id="courses-h">Courses</h2>
             <ul className="rows detail__courses">
               {e.courses.map((c) => (
-                <li key={c.code}>
+                <li key={c.name}>
                   <span className="rows__name">{c.name}</span>
-                  <span className="rows__value">{c.code}</span>
+                  <span className="rows__value">{c.code ?? c.year}</span>
                 </li>
               ))}
             </ul>

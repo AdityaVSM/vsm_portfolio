@@ -128,8 +128,7 @@ const Skills = () => (
   <section className="section section--fit" id="skills" aria-labelledby="skills-h">
     <div className="wrap">
       <div className="section-head">
-        <h2 id="skills-h">{PROFILE.tools.length} languages, frameworks and tools</h2>
-        <p>{PROFILE.alsoSkills}</p>
+        <h2 id="skills-h">Languages and tools I work with</h2>
       </div>
       <div
         className="ic-grid ic-grid--mosaic skills-grid"

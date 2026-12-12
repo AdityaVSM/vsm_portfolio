@@ -1,10 +1,15 @@
 /* Page CSS: only what the design kit (public/assets) lacks. Colours, type and spacing come from its tokens. */
 
-/* Home, skills: the real tool icons as a mosaic, six across in full rows (four on a tablet, three on a phone) */
-#skills .skills-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+/* Home, skills: the real tool icons as a mosaic in full rows: seven across (28 tools, four rows), four on a
+   tablet, three on a phone, where a last odd cell widens to close the row */
+#skills .skills-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
 @media (max-width: 1023px) { #skills .skills-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (min-width: 640px) { #skills .ic-cell { grid-template-columns: auto minmax(0, 1fr); align-items: center; } }
-@media (max-width: 639px) { #skills .skills-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } #skills .ic-cell { padding: var(--s-4); } }
+@media (max-width: 639px) {
+  #skills .skills-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } #skills .ic-cell { padding: var(--s-4); }
+  #skills .ic-cell:nth-child(3n+1):last-child { grid-column: span 3; }
+  #skills .ic-cell:nth-child(3n+2):last-child { grid-column: span 2; }
+}
 
 /* Home, hero: the h1, lead and buttons on the left half, the about statement in the right half, so the
    first screen carries the story instead of an empty right side and a near-empty second screen */
@@ -61,6 +66,8 @@ main > #experience.is-live > .mo-pc__grid { align-content: start; align-items: s
 .detail__back:hover { color: var(--ink); }
 .detail__head { max-width: 62ch; }
 .detail__courses { margin-top: var(--s-5); max-width: 720px; }
+/* a long course list (BMSCE's) reads top to bottom in two columns on a wide screen */
+@media (min-width: 1024px) { .detail__courses:has(> li:nth-child(13)) { columns: 2; column-gap: var(--gutter); max-width: none; } .detail__courses > li { break-inside: avoid; } .detail__courses:has(> li:nth-child(13)) > li:first-child { padding-top: var(--s-4); } }
 .detail__section { margin-top: var(--s-8); }
 .detail__section > h2 { font: var(--display-weight) var(--t-h3) / 1.2 var(--font-display); letter-spacing: var(--display-tracking); }
 .detail__head h1 { font: var(--display-weight) var(--t-h2) / 1.1 var(--font-display); letter-spacing: var(--display-tracking); margin: var(--s-3) 0 0; }

@@ -24,6 +24,18 @@
     "markUrl": "https://isocpp.org/"
   },
   {
+    "file": "claude-code.svg",
+    "icon": "logos:claude-code",
+    "name": "Claude Code",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true,
+    "markUrl": "https://claude.com/product/claude-code"
+  },
+  {
     "file": "docker-icon.svg",
     "icon": "logos:docker-icon",
     "name": "Docker",
@@ -120,6 +132,30 @@
     "markUrl": "https://jenkins-ci.org/"
   },
   {
+    "file": "junit5.svg",
+    "icon": "si:junit5",
+    "name": "JUnit5",
+    "kind": "mono",
+    "source": "simple-icons@16.30.0",
+    "author": "Simple Icons Collaborators",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/simple-icons/simple-icons",
+    "trademark": true,
+    "colour": "one-colour fallback in the brand hex"
+  },
+  {
+    "file": "keras.svg",
+    "icon": "si:keras",
+    "name": "Keras",
+    "kind": "mono",
+    "source": "simple-icons@16.30.0",
+    "author": "Simple Icons Collaborators",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/simple-icons/simple-icons",
+    "trademark": true,
+    "colour": "one-colour fallback in the brand hex"
+  },
+  {
     "file": "kotlin-icon.svg",
     "icon": "logos:kotlin-icon",
     "name": "Kotlin",
@@ -166,6 +202,18 @@
     "url": "https://github.com/gilbarbara/logos",
     "trademark": true,
     "markUrl": "https://mariadb.org/"
+  },
+  {
+    "file": "microsoft-copilot.svg",
+    "icon": "commons:Microsoft_365_Copilot_Icon_one-color.svg",
+    "name": "Microsoft Copilot",
+    "kind": "mono",
+    "source": "https://commons.wikimedia.org/wiki/File:Microsoft_365_Copilot_Icon_one-color.svg",
+    "author": "Microsoft Corporation",
+    "licence": "Public domain",
+    "url": "https://commons.wikimedia.org/wiki/File:Microsoft_365_Copilot_Icon_one-color.svg",
+    "trademark": true,
+    "markUrl": "https://copilot.microsoft.com/"
   },
   {
     "file": "mongodb-icon.svg",
