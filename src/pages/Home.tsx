@@ -50,14 +50,6 @@ const Hero = () => (
             </p>
           </div>
         </div>
-        <dl className="hero__facts">
-          {PROFILE.facts.map((f) => (
-            <div key={f.label}>
-              <dt>{f.label}</dt>
-              <dd>{f.value}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </div>
   </section>
@@ -73,7 +65,7 @@ const Experience = () => (
   >
     <div className="wrap mo-pc__grid">
       <div className="mo-pc__text">
-        <h2 id="experience-h">Software engineering at HPE, Taproots.AI and Samsung</h2>
+        <h2 id="experience-h">Where I Worked</h2>
         <ol className="mo-pc__steps">
           {PROFILE.experience.map((exp) => (
             <li className="mo-pc__step" key={exp.slug}>
@@ -164,7 +156,7 @@ const Education = () => (
     <div className="wrap grid grid--top">
       <div className="span-5">
         <div className="section-head">
-          <h2 id="education-h">Computer science and engineering degrees</h2>
+          <h2 id="education-h">Where I Studied</h2>
         </div>
         <ul className="rows">
           {PROFILE.education.map((e) => (

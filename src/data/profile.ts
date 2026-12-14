@@ -111,7 +111,7 @@ export const PROFILE: Profile = {
   status: 'Open to Summer 2027 software engineering internships in the United States.',
   badge: 'Open to Summer 2027 internships',
   statement: {
-    before: 'For three years I built and shipped the configuration platform that thousands of HPE pre-sales engineers use to price cloud setups. Before that, two research internships taught me to make',
+    before: 'I’m a software engineer who builds web apps and the backend services behind them. At HPE I shipped the configuration platform thousands of pre-sales engineers use to price cloud setups, and in research I learned to make',
     strong: 'machine learning models',
     after: 'run outside a notebook.',
   },
@@ -124,7 +124,6 @@ export const PROFILE: Profile = {
   facts: [
     { label: 'Industry experience', value: '3 years at HPE' },
     { label: 'Research internships', value: '2, at AI research labs' },
-    { label: 'HPE TechCon 2025', value: 'Paper presented in Houston' },
     { label: 'Texas A&M', value: 'MS CS, 2026 to 2028' },
   ],
   experience: [
